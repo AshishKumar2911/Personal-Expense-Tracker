@@ -1,0 +1,13 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+# Personal expense data
+expenses.json
+budget.json
+category_budgets.json
+expenses_export.csv
+expenses.txt

@@ -163,6 +163,63 @@ highest_card.grid(
     row=1, column=1, padx=8, pady=8, sticky="nsew"
 )
 
+
+# ---------------- CATEGORY SPENDING RANKING ----------------
+
+def get_category_ranking(expenses):
+    category_totals = {}
+
+    for item in expenses:
+        category = item.get("category", "Other")
+        amount = float(item.get("amount", 0))
+
+        category_totals[category] = (
+            category_totals.get(category, 0) + amount
+        )
+
+    ranked_categories = sorted(
+        category_totals.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    return ranked_categories
+
+
+def show_category_ranking():
+    ranked_categories = get_category_ranking(expenses)
+
+    if not ranked_categories:
+        messagebox.showinfo(
+            "Category Ranking",
+            "No expenses available yet."
+        )
+        return
+
+    report = "Spending by Category\n\n"
+
+    for rank, (category, amount) in enumerate(
+        ranked_categories, start=1
+    ):
+        report += f"{rank}. {category}: ₹{amount:.2f}\n"
+
+    messagebox.showinfo("Category Ranking", report)
+
+
+# ---------------- DASHBOARD BUTTON ----------------
+
+
+
+
+
+ttk.Button(
+    dashboard_tab,
+    text="View Category Ranking",
+    command=show_category_ranking
+).pack(pady=10)
+
+
+
 dashboard_cards.columnconfigure(0, weight=1)
 dashboard_cards.columnconfigure(1, weight=1)
 
@@ -1126,6 +1183,75 @@ def export_csv():
         )
 
 
+# ---------------- FILTER EXPENSES BY AMOUNT ----------------
+
+def filter_expenses_by_amount(expenses, minimum, maximum):
+    matching_expenses = []
+
+    for item in expenses:
+        amount = float(item.get("amount", 0))
+
+        if minimum <= amount <= maximum:
+            matching_expenses.append(item)
+
+    return matching_expenses
+
+
+def show_expenses_by_amount():
+    from tkinter import simpledialog
+
+    minimum = simpledialog.askfloat(
+        "Minimum Amount",
+        "Enter minimum amount (₹):",
+        minvalue=0
+    )
+
+    if minimum is None:
+        return
+
+    maximum = simpledialog.askfloat(
+        "Maximum Amount",
+        "Enter maximum amount (₹):",
+        minvalue=minimum
+    )
+
+    if maximum is None:
+        return
+
+    results = filter_expenses_by_amount(
+        expenses, minimum, maximum
+    )
+
+    if not results:
+        messagebox.showinfo(
+            "Search Results",
+            "No expenses found in this amount range."
+        )
+        return
+
+    report = (
+        f"Expenses between ₹{minimum:.2f} "
+        f"and ₹{maximum:.2f}\n\n"
+    )
+
+    for item in results:
+        title = item.get("title", "Untitled")
+        category = item.get("category", "Other")
+        amount = float(item.get("amount", 0))
+        expense_date = item.get("date", "Unknown date")
+
+        report += (
+            f"{title} | {category} | ₹{amount:.2f} "
+            f"| {expense_date}\n"
+        )
+
+    messagebox.showinfo("Search Results", report)
+
+
+
+
+
+
 # -------------------- BUTTONS --------------------
 
 ttk.Button(
@@ -1145,9 +1271,10 @@ ttk.Button(
 ).pack(side="left", padx=4)
 
 ttk.Button(
-    filter_frame, text="Apply Filter",
-    command=refresh_expense_table
-).grid(row=0, column=4, padx=5)
+    filter_frame,
+    text="Filter by Amount",
+    command=show_expenses_by_amount
+).grid(row=0, column=6, padx=5)
 
 ttk.Button(
     filter_frame, text="Reset Filter",
@@ -1182,5 +1309,74 @@ expense_tree.bind("<<TreeviewSelect>>", select_expense)
 
 # Initial display
 refresh_all()
+
+
+# ---------------- CATEGORY SPENDING RANKING ----------------
+
+# ---------------- FILTER EXPENSES BY AMOUNT ----------------
+
+def filter_expenses_by_amount(expenses, minimum, maximum):
+    matching_expenses = []
+
+    for item in expenses:
+        amount = float(item.get("amount", 0))
+
+        if minimum <= amount <= maximum:
+            matching_expenses.append(item)
+
+    return matching_expenses
+
+
+def show_expenses_by_amount():
+    from tkinter import simpledialog
+
+    minimum = simpledialog.askfloat(
+        "Minimum Amount",
+        "Enter minimum amount (₹):",
+        minvalue=0
+    )
+
+    if minimum is None:
+        return
+
+    maximum = simpledialog.askfloat(
+        "Maximum Amount",
+        "Enter maximum amount (₹):",
+        minvalue=minimum
+    )
+
+    if maximum is None:
+        return
+
+    results = filter_expenses_by_amount(
+        expenses, minimum, maximum
+    )
+
+    if not results:
+        messagebox.showinfo(
+            "Search Results",
+            "No expenses found in this amount range."
+        )
+        return
+
+    report = f"Expenses between ₹{minimum:.2f} and ₹{maximum:.2f}\n\n"
+
+    for item in results:
+        title = item.get("title", "Untitled")
+        category = item.get("category", "Other")
+        amount = float(item.get("amount", 0))
+        expense_date = item.get("date", "Unknown date")
+
+        report += (
+            f"{title} | {category} | ₹{amount:.2f} "
+            f"| {expense_date}\n"
+        )
+
+    messagebox.showinfo("Search Results", report)
+
+
+
+
+
 
 root.mainloop()
