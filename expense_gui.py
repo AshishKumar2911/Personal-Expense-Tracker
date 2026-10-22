@@ -22,6 +22,40 @@ from budget_manager import (
 
 FILE_NAME = "expenses.json"
 
+
+
+# -------------------- THEME SETTINGS --------------------
+
+THEMES = {
+    "light": {
+        "bg": "#F4F7FB",
+        "surface": "#FFFFFF",
+        "fg": "#1F2937",
+        "muted": "#64748B",
+        "accent": "#2563EB",
+        "accent_active": "#1D4ED8",
+        "border": "#DCE3ED",
+        "input_bg": "#FFFFFF",
+        "table_alt": "#F1F5F9",
+    },
+    "dark": {
+        "bg": "#111827",
+        "surface": "#1F2937",
+        "fg": "#F9FAFB",
+        "muted": "#9CA3AF",
+        "accent": "#3B82F6",
+        "accent_active": "#2563EB",
+        "border": "#374151",
+        "input_bg": "#273449",
+        "table_alt": "#263449",
+    },
+}
+
+current_theme = "light"
+
+
+
+
 CATEGORIES = [
     "Food", "Transport", "Shopping", "Education",
     "Bills", "Entertainment", "Health", "Other"
@@ -74,12 +108,131 @@ def valid_date(value):
         return False
 
 
+
+
+# -------------------- APPLY THEME --------------------
+
+def apply_theme():
+    colors = THEMES[current_theme]
+
+    root.configure(bg=colors["bg"])
+
+    style = ttk.Style(root)
+    style.theme_use("clam")
+
+    # General widget styles
+    style.configure(
+        ".",
+        background=colors["bg"],
+        foreground=colors["fg"],
+        font=("Arial", 10)
+    )
+
+    # Frames and labels
+    style.configure(
+        "TFrame",
+        background=colors["bg"]
+    )
+
+    style.configure(
+        "TLabel",
+        background=colors["bg"],
+        foreground=colors["fg"]
+    )
+
+    # Buttons
+    style.configure(
+        "TButton",
+        background=colors["accent"],
+        foreground="#FFFFFF",
+        padding=(10, 6),
+        borderwidth=0
+    )
+
+    style.map(
+        "TButton",
+        background=[
+            ("active", colors["accent_active"]),
+            ("pressed", colors["accent_active"])
+        ],
+        foreground=[("disabled", colors["muted"])]
+    )
+
+    # Input fields
+    style.configure(
+        "TEntry",
+        fieldbackground=colors["input_bg"],
+        foreground=colors["fg"],
+        insertcolor=colors["fg"]
+    )
+
+    style.configure(
+        "TCombobox",
+        fieldbackground=colors["input_bg"],
+        foreground=colors["fg"],
+        background=colors["surface"]
+    )
+
+    # Tabs
+    style.configure(
+        "TNotebook",
+        background=colors["bg"],
+        borderwidth=0
+    )
+
+    style.configure(
+        "TNotebook.Tab",
+        background=colors["surface"],
+        foreground=colors["fg"],
+        padding=(14, 8)
+    )
+
+    style.map(
+        "TNotebook.Tab",
+        background=[
+            ("selected", colors["accent"])
+        ],
+        foreground=[
+            ("selected", "#FFFFFF")
+        ]
+    )
+
+    # Expense table
+    style.configure(
+        "Treeview",
+        background=colors["surface"],
+        foreground=colors["fg"],
+        fieldbackground=colors["surface"],
+        rowheight=28
+    )
+
+    style.configure(
+        "Treeview.Heading",
+        background=colors["bg"],
+        foreground=colors["fg"],
+        font=("Arial", 10, "bold")
+    )
+
+    style.map(
+        "Treeview",
+        background=[("selected", colors["accent"])],
+        foreground=[("selected", "#FFFFFF")]
+    )
+
+
+
+
+
+
 # -------------------- MAIN WINDOW --------------------
 
 root = tk.Tk()
 root.title("Personal Expense Tracker")
 root.geometry("1000x800")
 root.minsize(800, 650)
+
+
+apply_theme()
 
 expenses = load_expenses()
 monthly_budget = load_budget()
