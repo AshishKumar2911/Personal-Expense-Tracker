@@ -54,6 +54,176 @@ THEMES = {
 current_theme = "light"
 
 
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+
+
 
 
 CATEGORIES = [
@@ -220,6 +390,117 @@ def apply_theme():
     )
 
 
+    # Professional dashboard card styling
+    style.configure(
+        "DashboardCard.TLabelframe",
+        background=colors["surface"],
+        foreground=colors["fg"],
+        bordercolor=colors["border"],
+        borderwidth=1,
+        relief="solid"
+    )
+
+    style.configure(
+        "DashboardCard.TLabelframe.Label",
+        background=colors["surface"],
+        foreground=colors["accent"],
+        font=("Arial", 11, "bold")
+    )
+
+    style.configure(
+        "DashboardValue.TLabel",
+        background=colors["surface"],
+        foreground=colors["fg"],
+        font=("Arial", 20, "bold")
+    )
+
+
+
+
+# -------------------- TOGGLE THEME --------------------
+
+
+# -------------------- TOGGLE THEME --------------------
+
+def toggle_theme():
+    global current_theme
+
+    if current_theme == "light":
+        current_theme = "dark"
+    else:
+        current_theme = "light"
+
+    apply_theme()
+    save_theme()
+
+    if current_theme == "dark":
+        theme_button.config(text="☀️ Light Mode")
+    else:
+        theme_button.config(text="🌙 Dark Mode")
+
+       
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+# -------------------- SAVE THEME PREFERENCE --------------------
+
+THEME_FILE = "theme_settings.json"
+
+
+def load_theme():
+    try:
+        with open(THEME_FILE, "r") as file:
+            settings = json.load(file)
+
+        saved_theme = settings.get("theme", "light")
+
+        if saved_theme in THEMES:
+            return saved_theme
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    return "light"
+
+
+def save_theme():
+    with open(THEME_FILE, "w") as file:
+        json.dump({"theme": current_theme}, file, indent=4)
+
+
+current_theme = load_theme()
+
+
+
+
+
+
+
 
 
 
@@ -239,6 +520,20 @@ monthly_budget = load_budget()
 category_budgets = load_category_budgets()
 selected_index = None
 
+
+
+# Dark Mode / Light Mode button
+theme_button = ttk.Button(
+    root,
+    text="🌙 Dark Mode",
+    command=toggle_theme
+)
+theme_button.pack(anchor="ne", padx=10, pady=5)
+
+
+
+
+
 notebook = ttk.Notebook(root)
 notebook.pack(fill="both", expand=True, padx=10, pady=10)
 
@@ -246,7 +541,7 @@ expense_tab = ttk.Frame(notebook, padding=10)
 report_tab = ttk.Frame(notebook, padding=10)
 budget_tab = ttk.Frame(notebook, padding=10)
 
-dashboard_tab = ttk.Frame(notebook, padding=10)
+_tab = ttk.Frame(notebook, padding=10)
 
 notebook.add(dashboard_tab, text="Dashboard")
 notebook.add(expense_tab, text="Expenses")
