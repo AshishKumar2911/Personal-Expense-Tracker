@@ -541,8 +541,7 @@ expense_tab = ttk.Frame(notebook, padding=10)
 report_tab = ttk.Frame(notebook, padding=10)
 budget_tab = ttk.Frame(notebook, padding=10)
 
-_tab = ttk.Frame(notebook, padding=10)
-
+dashboard_tab = ttk.Frame(notebook, padding=10)
 notebook.add(dashboard_tab, text="Dashboard")
 notebook.add(expense_tab, text="Expenses")
 notebook.add(report_tab, text="Reports")
