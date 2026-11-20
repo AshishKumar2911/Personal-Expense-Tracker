@@ -37,6 +37,12 @@ THEMES = {
         "border": "#DCE3ED",
         "input_bg": "#FFFFFF",
         "table_alt": "#F1F5F9",
+        "card_accents": [
+    "#3B82F6",
+    "#22C55E",
+    "#8B5CF6",
+    "#F59E0B"
+],
     },
     "dark": {
         "bg": "#111827",
@@ -48,6 +54,12 @@ THEMES = {
         "border": "#374151",
         "input_bg": "#273449",
         "table_alt": "#263449",
+        "card_accents": [
+    "#3B82F6",
+    "#22C55E",
+    "#8B5CF6",
+    "#F59E0B"
+],
     },
 }
 
@@ -416,6 +428,31 @@ def apply_theme():
 
 
 
+    # Individual dashboard card accent styles
+    for index, accent_color in enumerate(colors["card_accents"]):
+
+        card_style = f"DashboardCard{index}.TLabelframe"
+        label_style = f"DashboardCard{index}.TLabelframe.Label"
+
+        style.configure(
+            card_style,
+            background=colors["surface"],
+            foreground=colors["fg"],
+            bordercolor=accent_color,
+            borderwidth=2,
+            relief="solid"
+        )
+
+        style.configure(
+            label_style,
+            background=colors["surface"],
+            foreground=accent_color,
+            font=("Arial", 11, "bold")
+        )
+
+
+
+
 
 # -------------------- TOGGLE THEME --------------------
 
@@ -552,7 +589,7 @@ notebook.add(budget_tab, text="Budget")
 dashboard_heading = ttk.Label(
     dashboard_tab,
     text="Personal Expense Dashboard",
-    font=("Arial", 18, "bold")
+    style="DashboardHeading.TLabel"
 )
 dashboard_heading.pack(pady=15)
 
@@ -560,97 +597,35 @@ dashboard_cards = ttk.Frame(dashboard_tab)
 dashboard_cards.pack(fill="x", padx=10, pady=10)
 
 
+
+
+
 def create_dashboard_card(parent, title):
+    card_indexes = {
+        "Total Spending": 0,
+        "Number of Expenses": 1,
+        "Average Expense": 2,
+        "Highest Expense": 3
+    }
+
+    card_index = card_indexes.get(title, 0)
+
     card = ttk.LabelFrame(
         parent,
         text=title,
-        padding=15
+        padding=20,
+        style=f"DashboardCard{card_index}.TLabelframe"
     )
 
     value_label = ttk.Label(
         card,
         text="₹0.00",
-        font=("Arial", 18, "bold")
+        style="DashboardValue.TLabel"
     )
-    value_label.pack(pady=10)
+
+    value_label.pack(pady=12)
 
     return card, value_label
-
-
-total_card, total_value = create_dashboard_card(
-    dashboard_cards, "Total Spending"
-)
-
-count_card, count_value = create_dashboard_card(
-    dashboard_cards, "Number of Expenses"
-)
-
-average_card, average_value = create_dashboard_card(
-    dashboard_cards, "Average Expense"
-)
-
-highest_card, highest_value = create_dashboard_card(
-    dashboard_cards, "Highest Expense"
-)
-
-
-total_card.grid(
-    row=0, column=0, padx=8, pady=8, sticky="nsew"
-)
-
-count_card.grid(
-    row=0, column=1, padx=8, pady=8, sticky="nsew"
-)
-
-average_card.grid(
-    row=1, column=0, padx=8, pady=8, sticky="nsew"
-)
-
-highest_card.grid(
-    row=1, column=1, padx=8, pady=8, sticky="nsew"
-)
-
-
-# ---------------- CATEGORY SPENDING RANKING ----------------
-
-def get_category_ranking(expenses):
-    category_totals = {}
-
-    for item in expenses:
-        category = item.get("category", "Other")
-        amount = float(item.get("amount", 0))
-
-        category_totals[category] = (
-            category_totals.get(category, 0) + amount
-        )
-
-    ranked_categories = sorted(
-        category_totals.items(),
-        key=lambda item: item[1],
-        reverse=True
-    )
-
-    return ranked_categories
-
-
-def show_category_ranking():
-    ranked_categories = get_category_ranking(expenses)
-
-    if not ranked_categories:
-        messagebox.showinfo(
-            "Category Ranking",
-            "No expenses available yet."
-        )
-        return
-
-    report = "Spending by Category\n\n"
-
-    for rank, (category, amount) in enumerate(
-        ranked_categories, start=1
-    ):
-        report += f"{rank}. {category}: ₹{amount:.2f}\n"
-
-    messagebox.showinfo("Category Ranking", report)
 
 
 # ---------------- DASHBOARD BUTTON ----------------
@@ -669,6 +644,8 @@ ttk.Button(
 
 dashboard_cards.columnconfigure(0, weight=1)
 dashboard_cards.columnconfigure(1, weight=1)
+dashboard_cards.rowconfigure(0, weight=1)
+dashboard_cards.rowconfigure(1, weight=1)
 
 
 def refresh_dashboard():
