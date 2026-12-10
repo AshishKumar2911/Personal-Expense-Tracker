@@ -634,6 +634,45 @@ def create_dashboard_card(parent, title):
 
 
 
+def get_category_ranking(expenses):
+    category_totals = {}
+
+    for item in expenses:
+        category = item.get("category", "Other")
+        amount = float(item.get("amount", 0))
+
+        category_totals[category] = (
+            category_totals.get(category, 0) + amount
+        )
+
+    return sorted(
+        category_totals.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+
+def show_category_ranking():
+    ranked_categories = get_category_ranking(expenses)
+
+    if not ranked_categories:
+        messagebox.showinfo(
+            "Category Ranking",
+            "No expenses available."
+        )
+        return
+
+    report = "CATEGORY SPENDING RANKING\n\n"
+
+    for index, (category, amount) in enumerate(
+        ranked_categories, start=1
+    ):
+        report += f"{index}. {category} - ₹{amount:.2f}\n"
+
+    messagebox.showinfo("Category Ranking", report)
+
+
+
 ttk.Button(
     dashboard_tab,
     text="View Category Ranking",
